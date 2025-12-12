@@ -1,0 +1,104 @@
+:root {
+    /* Light Mode Variables (Default) */
+    --pixel-bg: #f0f0f3;
+    --pixel-text: #1a1a2e;
+    --pixel-primary: #00f5d4;
+    --pixel-secondary: #ff00ff;
+    --pixel-card-bg: #ffffff;
+    --pixel-border: #1a1a2e;
+}
+
+body.dark-mode {
+    /* Dark Mode Variables */
+    --pixel-bg: #1a1a2e;
+    --pixel-text: #e0e0e0;
+    --pixel-primary: #00f5d4; /* keep neon */
+    --pixel-secondary: #ff00ff; /* keep neon */
+    --pixel-card-bg: #16213e;
+    --pixel-border: #00f5d4;
+}
+
+/* Global Styles using variables */
+body {
+    background-color: var(--pixel-bg);
+    color: var(--pixel-text);
+    transition: background-color 0s, color 0s; /* Instant switch, handled by canvas */
+}
+
+/* Button Styles */
+.pixel-dm-toggle {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    width: 3rem;
+    height: 3rem;
+    border: 2px solid var(--pixel-text);
+    background: var(--pixel-bg);
+    color: var(--pixel-text);
+    cursor: pointer;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    box-shadow: 4px 4px 0 var(--pixel-text);
+    transition: transform 0.1s;
+}
+
+.pixel-dm-toggle:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--pixel-text);
+}
+
+.pixel-dm-icon {
+    display: none;
+}
+
+body:not(.dark-mode) .pixel-dm-icon.moon {
+    display: block;
+}
+
+body.dark-mode .pixel-dm-icon.sun {
+    display: block;
+}
+
+/* Canvas Overlay */
+#pixel-dm-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+/* Widget Button Styles */
+.pixel-dm-toggle-btn {
+    border: 2px solid var(--pixel-text);
+    background: var(--pixel-bg);
+    color: var(--pixel-text);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem;
+    transition: transform 0.1s;
+}
+
+.pixel-dm-toggle-btn:active {
+    transform: translate(2px, 2px);
+}
+
+/* Reusing icon showing logic for consistency */
+.pixel-dm-toggle-btn .pixel-dm-icon {
+    display: none;
+}
+
+body:not(.dark-mode) .pixel-dm-toggle-btn .pixel-dm-icon.moon {
+    display: block;
+}
+
+body.dark-mode .pixel-dm-toggle-btn .pixel-dm-icon.sun {
+    display: block;
+}

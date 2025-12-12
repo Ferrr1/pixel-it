@@ -1,0 +1,1380 @@
+/* ==========================================================================
+   Pixel Navigation Widget
+   ========================================================================== */
+.pixel-nav {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pixel-nav.horizontal {
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.pixel-nav.vertical {
+  flex-direction: column;
+}
+
+.pixel-nav li {
+  list-style: none;
+  margin: 0;
+}
+
+.pixel-nav a {
+  font-family: var(--font-pixel, "Press Start 2P", cursive);
+  font-size: 0.625rem;
+  color: var(--pixel-text); /* Updated */
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border: 2px solid transparent;
+  display: block;
+  transition: all 0.1s ease;
+  text-transform: uppercase;
+}
+
+.pixel-nav.show-border a:hover,
+.pixel-nav.show-border .current-menu-item a {
+  border-color: currentColor;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.5);
+}
+
+.pixel-nav a:hover {
+  text-shadow: 0 0 10px currentColor;
+}
+
+/* Submenu */
+.pixel-nav .sub-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: var(--pixel-card-bg); /* Updated */
+  border: 4px solid var(--pixel-text); /* Updated */
+  min-width: 200px;
+  z-index: 100;
+}
+
+.pixel-nav li:hover > .sub-menu {
+  display: block;
+}
+
+.pixel-nav .sub-menu a {
+  padding: 0.75rem 1rem;
+  border: none;
+}
+
+/* ==========================================================================
+   Pixel Footer Menu Widget
+   ========================================================================== */
+.pixel-footer-menu {
+  break-inside: avoid;
+}
+
+.pixel-footer-menu__title {
+  font-family: var(--font-pixel, "Press Start 2P", cursive);
+  font-size: 0.625rem;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--pixel-text);
+}
+
+.pixel-footer-menu__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.pixel-footer-menu__list li {
+  margin-bottom: 0.75rem;
+  position: relative;
+}
+
+.pixel-footer-menu.show-bullet .pixel-footer-menu__list li::before {
+  content: "►";
+  margin-right: 0.5rem;
+  font-size: 0.5rem;
+  color: var(--pixel-primary, #00f5d4); /* Updated */
+}
+
+.pixel-footer-menu__list a {
+  font-family: var(--font-retro, "VT323", monospace);
+  font-size: 1.125rem;
+  text-decoration: none;
+  transition: color 0.1s ease;
+  color: var(--pixel-text); /* Updated */
+}
+
+.pixel-footer-menu__list a:hover {
+  text-shadow: 0 0 10px currentColor;
+}
+
+/* ==========================================================================
+   Pixel Heading Widget
+   ========================================================================== */
+.pixel-heading {
+  margin-bottom: 1rem;
+}
+
+.pixel-heading__text {
+  font-family: var(--font-pixel, "Press Start 2P", cursive);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin: 0;
+  line-height: 1.4;
+  color: var(--pixel-text); /* Updated */
+}
+
+.pixel-heading a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.pixel-heading a:hover {
+  opacity: 0.8;
+}
+
+/* Glow Effect */
+.pixel-heading--glow .pixel-heading__text {
+  animation: pixel-glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes pixel-glow {
+  from {
+    filter: brightness(1);
+  }
+  to {
+    filter: brightness(1.2);
+  }
+}
+
+/* Glitch Effect */
+.pixel-heading--glitch .pixel-heading__text {
+  position: relative;
+  animation: pixel-glitch 3s infinite;
+}
+
+@keyframes pixel-glitch {
+  0%,
+  90%,
+  100% {
+    transform: translate(0);
+  }
+  91% {
+    transform: translate(-2px, 1px);
+  }
+  92% {
+    transform: translate(2px, -1px);
+  }
+  93% {
+    transform: translate(-1px, -1px);
+  }
+  94% {
+    transform: translate(1px, 2px);
+  }
+  95% {
+    transform: translate(-2px, -2px);
+  }
+}
+
+/* ==========================================================================
+   Pixel Text Widget
+   ========================================================================== */
+.pixel-text {
+  font-family: var(--font-retro, "VT323", monospace);
+  color: var(--pixel-text); /* Updated */
+}
+
+.pixel-text p {
+  margin-bottom: 1rem;
+}
+
+.pixel-text p:last-child {
+  margin-bottom: 0;
+}
+
+/* Terminal Style */
+.pixel-text--terminal {
+  background: var(--pixel-card-bg); /* Updated */
+  border: 2px solid var(--pixel-primary, #00f5d4); /* Updated */
+  padding: 1.5rem;
+  border-radius: 0;
+  position: relative;
+}
+
+.pixel-text--terminal::before {
+  content: "> ";
+  color: var(--pixel-primary, #00f5d4); /* Updated */
+}
+
+/* Typing Animation */
+.pixel-text--typing {
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 3px solid currentColor;
+  animation: pixel-typing 3.5s steps(40, end),
+    pixel-blink-caret 0.75s step-end infinite;
+}
+
+@keyframes pixel-typing {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes pixel-blink-caret {
+  from,
+  to {
+    border-color: transparent;
+  }
+  50% {
+    border-color: currentColor;
+  }
+}
+
+/* ==========================================================================
+   Pixel Button Widget
+   ========================================================================== */
+.pixel-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-pixel, "Press Start 2P", cursive);
+  text-decoration: none;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+  box-shadow: 4px 4px 0 var(--pixel-text, #0d0d0d); /* Updated */
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.pixel-button__icon {
+  display: flex;
+  align-items: center;
+}
+
+/* Sizes */
+.pixel-button--sm {
+  font-size: 0.5rem;
+  padding: 0.5rem 1rem;
+}
+
+.pixel-button--md {
+  font-size: 0.625rem;
+  padding: 0.75rem 1.5rem;
+}
+
+.pixel-button--lg {
+  font-size: 0.75rem;
+  padding: 1rem 2rem;
+}
+
+/* Styles */
+.pixel-button--primary {
+  background: var(--pixel-primary, #00f5d4); /* Updated */
+  color: var(--pixel-bg, #1a1a2e); /* Updated */
+}
+
+.pixel-button--secondary {
+  background: var(--pixel-secondary, #ff00ff); /* Updated */
+  color: var(--pixel-white, #eeeeee);
+}
+
+.pixel-button--warning {
+  background: var(--pixel-yellow, #fee440);
+  color: var(--pixel-bg, #1a1a2e); /* Updated */
+}
+
+.pixel-button--danger {
+  background: var(--pixel-pink, #f15bb5);
+  color: var(--pixel-bg, #1a1a2e); /* Updated */
+}
+
+.pixel-button--success {
+  background: var(--pixel-green, #00ff00);
+  color: var(--pixel-bg, #1a1a2e); /* Updated */
+}
+
+.pixel-button--outline {
+  background: transparent;
+  border: 4px solid var(--pixel-primary, #00f5d4); /* Updated */
+  color: var(--pixel-primary, #00f5d4); /* Updated */
+}
+
+/* Hover Animation */
+.pixel-button--animated:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--pixel-text, #0d0d0d); /* Updated */
+}
+
+.pixel-button--animated:active {
+  transform: translate(4px, 4px);
+  box-shadow: none;
+}
+
+.pixel-button--outline:hover {
+  background: var(--pixel-primary, #00f5d4); /* Updated */
+  color: var(--pixel-bg, #1a1a2e); /* Updated */
+}
+
+/* Full Width */
+.pixel-button--full {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+/* ==========================================================================
+   Pixel Card Widget
+   ========================================================================== */
+.pixel-card {
+  background: var(--pixel-card-bg); /* Updated */
+  border: 4px solid var(--pixel-border); /* Updated */
+  padding: 1.5rem;
+  box-shadow: 4px 4px 0 var(--pixel-secondary, #ff00ff),
+    8px 8px 0 var(--pixel-primary, #00f5d4); /* Updated shadow colors */
+}
+
+.pixel-card--animated {
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.pixel-card--animated:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: 8px 8px 0 var(--pixel-secondary, #ff00ff),
+    12px 12px 0 var(--pixel-primary, #00f5d4); /* Updated */
+}
+
+.pixel-card__icon {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.pixel-card__icon svg {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.pixel-card__title {
+  font-family: var(--font-pixel, "Press Start 2P", cursive);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 0.75rem;
+  color: var(--pixel-text); /* Updated */
+}
+
+.pixel-card__description {
+  font-family: var(--font-retro, "VT323", monospace);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+  color: var(--pixel-text); /* Updated */
+}
+
+.pixel-card__link {
+  font-family: var(--font-pixel, "Press Start 2P", cursive);
+  font-size: 0.5rem;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 0.1s ease;
+  color: var(--pixel-primary); /* Updated */
+}
+
+.pixel-card__link:hover {
+  text-shadow: 0 0 10px currentColor;
+}
+
+/* Bordered Style */
+.pixel-card--bordered {
+  border-width: 6px;
+}
+
+/* Gradient Border Style */
+.pixel-card--gradient {
+  position: relative;
+  border: none;
+  background: var(--pixel-card-bg); /* Updated */
+}
+
+.pixel-card--gradient::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  background: linear-gradient(
+    135deg,
+    var(--pixel-primary, #00f5d4),
+    var(--pixel-secondary, #ff00ff)
+  );
+  z-index: -1;
+}
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+@media (max-width: 768px) {
+  .pixel-nav.horizontal {
+    flex-direction: column;
+  }
+
+  .pixel-nav .sub-menu {
+    position: static;
+    border: none;
+    border-left: 2px solid var(--pixel-text, #4a4a6a);
+    padding-left: 1rem;
+  }
+
+  .pixel-button--md {
+    font-size: 0.5rem;
+    padding: 0.625rem 1.25rem;
+  }
+
+  .pixel-card__icon {
+    font-size: 2rem;
+  }
+
+  .pixel-card__title {
+    font-size: 0.625rem;
+  }
+}
+
+/* ==========================================================================
+   Pixel Accordion Widget
+   ========================================================================== */
+.pixel-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.pixel-accordion__item {
+  background: var(--pixel-card-bg); /* Updated */
+  border: 4px solid var(--pixel-border); /* Updated */
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.5);
+  transition: all 0.3s ease;
+}
+
+.pixel-accordion__item.active {
+  border-color: var(--pixel-primary, #00f5d4); /* Updated */
+  box-shadow: 4px 4px 0 var(--pixel-secondary, #ff00ff); /* Updated */
+}
+
+.pixel-accordion__header {
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.05); /* Consider variable here? */
+}
+
+.pixel-accordion__header:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.pixel-accordion__icon {
+  font-family: var(--font-pixel, "Press Start 2P", cursive);
+  font-size: 1rem;
+  margin-right: 1rem;
+  color: var(--pixel-primary, #00f5d4); /* Updated */
+  transition: transform 0.3s ease;
+}
+
+.pixel-accordion__item.active .pixel-accordion__icon {
+  transform: rotate(45deg);
+  color: var(--pixel-secondary, #ff00ff); /* Updated */
+}
+
+.pixel-accordion__title {
+  font-family: var(--font-pixel, "Press Start 2P", cursive);
+  font-size: 0.75rem;
+  margin: 0;
+  text-transform: uppercase;
+  color: var(--pixel-text); /* Updated */
+}
+
+.pixel-accordion__content {
+  display: none;
+  padding: 1.5rem;
+  border-top: 4px solid var(--pixel-border); /* Updated */
+  animation: accordion-slide-down 0.3s ease-out forwards;
+}
+
+.pixel-accordion__item.active .pixel-accordion__content {
+  display: block;
+}
+
+.pixel-accordion__image-wrapper {
+  margin-bottom: 1rem;
+  border: 2px solid var(--pixel-border); /* Updated */
+  padding: 4px;
+}
+
+.pixel-accordion__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated; /* Essential for pixel art feel */
+}
+
+.pixel-accordion__body {
+  font-family: var(--font-retro, "VT323", monospace);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--pixel-text); /* Updated */
+}
+
+.pixel-accordion__desc {
+  margin-bottom: 1rem;
+}
+
+.pixel-accordion__link {
+  display: inline-block;
+  font-family: var(--font-pixel, "Press Start 2P", cursive);
+  font-size: 0.625rem;
+  color: var(--pixel-primary, #00f5d4); /* Updated */
+  text-decoration: none;
+  text-transform: uppercase;
+  margin-top: 0.5rem;
+  cursor: pointer;
+}
+
+.pixel-accordion__link:hover {
+  text-shadow: 0 0 5px var(--pixel-primary, #00f5d4);
+}
+
+@keyframes accordion-slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   Pixel Carousel Widget
+   ========================================================================== */
+.pixel-carousel {
+    position: relative;
+    border: 4px solid var(--pixel-border); /* Updated */
+    background: var(--pixel-card-bg); /* Updated */
+    box-shadow: 8px 8px 0 var(--pixel-secondary, #ff00ff); /* Updated */
+    overflow: hidden;
+}
+
+.pixel-carousel__container {
+    position: relative;
+    height: 400px; /* Default height */
+}
+
+.pixel-carousel__slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.pixel-carousel__slide.active {
+    opacity: 1;
+    z-index: 1;
+}
+
+.pixel-carousel__image {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+}
+
+.pixel-carousel__content {
+    background: rgba(26, 26, 46, 0.85); /* Consider variable, but keep semi-transparent dark for readability on images */
+    padding: 1.5rem;
+    border-top: 4px solid var(--pixel-border); /* Updated */
+    backdrop-filter: blur(4px);
+}
+
+.pixel-carousel__title {
+    font-family: var(--font-pixel, 'Press Start 2P', cursive);
+    color: var(--pixel-primary, #00f5d4); /* Updated */
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    text-shadow: 2px 2px 0 #000;
+}
+
+.pixel-carousel__desc {
+    font-family: var(--font-retro, 'VT323', monospace);
+    color: #eeeeee; /* Keep white for contrast on dark overlay */
+    font-size: 1.25rem;
+}
+
+.pixel-carousel__prev,
+.pixel-carousel__next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--pixel-yellow, #fee440);
+    border: 4px solid #000;
+    color: #000;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 4px 4px 0 #000;
+    transition: transform 0.1s;
+}
+
+.pixel-carousel__prev:active,
+.pixel-carousel__next:active {
+    transform: translateY(-50%) translate(2px, 2px);
+    box-shadow: 2px 2px 0 #000;
+}
+
+.pixel-carousel__prev { left: 1rem; }
+.pixel-carousel__next { 
+    right: 1rem; 
+    display: flex !important; /* Force display in preview */
+    visibility: visible !important;
+}
+
+.pixel-carousel__dots {
+    position: absolute;
+    bottom: 1rem;
+    right: 1rem;
+    z-index: 10;
+    display: flex;
+    gap: 0.5rem;
+}
+
+.pixel-carousel__dot {
+    width: 12px;
+    height: 12px;
+    background: var(--pixel-card-bg); /* Updated */
+    border: 2px solid var(--pixel-border); /* Updated */
+    cursor: pointer;
+}
+
+.pixel-carousel__dot.active {
+    background: var(--pixel-primary, #00f5d4); /* Updated */
+}
+
+/* ==========================================================================
+   Pixel Testimonial Widget
+   ========================================================================== */
+.pixel-testimonial {
+    position: relative;
+    margin-bottom: 2rem;
+}
+
+.pixel-testimonial__box {
+    background: var(--pixel-card-bg); /* Updated */
+    border: 4px solid var(--pixel-border); /* Updated */
+    padding: 1.5rem;
+    position: relative;
+}
+
+.pixel-testimonial__header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    border-bottom: 2px dashed var(--pixel-text, #4a4a6a); /* Updated */
+    padding-bottom: 1rem;
+}
+
+.pixel-testimonial__avatar-wrapper {
+    width: 60px;
+    height: 60px;
+    border: 2px solid var(--pixel-primary, #00f5d4); /* Updated */
+    padding: 2px;
+    background: #000;
+}
+
+.pixel-testimonial__avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    image-rendering: pixelated;
+}
+
+.pixel-testimonial__name {
+    font-family: var(--font-pixel, 'Press Start 2P', cursive);
+    font-size: 0.75rem;
+    color: var(--pixel-yellow, #fee440);
+    margin-bottom: 0.25rem;
+}
+
+.pixel-testimonial__role {
+    font-family: var(--font-retro, 'VT323', monospace);
+    font-size: 1rem;
+    color: var(--pixel-text); /* Updated */
+    display: block;
+    opacity: 0.7;
+}
+
+.pixel-testimonial__stars {
+    color: var(--pixel-text); /* Updated */
+}
+
+.pixel-testimonial__stars {
+    color: var(--pixel-yellow, #fee440);
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
+}
+
+/* Force FontAwesome for stars to prevent "Pixel Font" conflict (showing ?) */
+.pixel-testimonial__stars i {
+    font-family: "Font Awesome 5 Free", "FontAwesome", sans-serif !important;
+    font-weight: 900 !important; /* Ensure filled weight */
+    font-style: normal;
+}
+.pixel-testimonial__stars i.far {
+    font-weight: 400; /* Regular for empty stars */
+}
+
+.pixel-testimonial__content {
+    font-family: var(--font-retro, 'VT323', monospace);
+    font-size: 1.25rem;
+    line-height: 1.5;
+    color: var(--pixel-text); /* Updated */
+}
+
+.pixel-testimonial__pointer {
+    position: absolute;
+    bottom: -20px;
+    left: 40px;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 20px 20px 0 0;
+    border-color: var(--pixel-border) transparent transparent transparent; /* Updated */
+}
+.pixel-testimonial__pointer::after {
+    content: '';
+    position: absolute;
+    top: -24px;
+    left: 4px;
+    width: 0;
+    height: 0;
+    border-style: solid;
+    border-width: 14px 14px 0 0;
+    border-color: var(--pixel-card-bg) transparent transparent transparent; /* Updated */
+}
+
+/* ==========================================================================
+   Pixel Alert Widget
+   ========================================================================== */
+.pixel-alert {
+    background: var(--pixel-card-bg); /* Updated from static gray */
+    border-top: 2px solid var(--pixel-border);
+    border-left: 2px solid var(--pixel-border);
+    border-right: 2px solid var(--pixel-text);
+    border-bottom: 2px solid var(--pixel-text);
+    padding: 2px;
+    box-shadow: 4px 4px 0 rgba(0,0,0,0.5);
+    max-width: 100%;
+    margin-bottom: 1rem;
+    color: var(--pixel-text); /* Updated */
+    font-family: 'Verdana', sans-serif; /* Fallback for authentic OS feel or use Pixel font */
+}
+
+.pixel-alert--dark .pixel-alert {
+    /* If we want dark mode alerts */
+    background: var(--pixel-card-bg); /* Updated */
+        border-color: var(--pixel-white, #eeeeee);
+    color: var(--pixel-white, #eeeeee);
+}
+
+.pixel-alert__header {
+    background: linear-gradient(90deg, #000080, #1084d0);
+    padding: 4px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #fff;
+}
+
+.pixel-alert__title-text {
+    font-weight: bold;
+    font-size: 0.875rem;
+    font-family: sans-serif;
+}
+
+.pixel-alert__close {
+    background: #c0c0c0;
+    color: #000;
+    width: 16px;
+    height: 16px;
+    font-size: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-top: 1px solid #fff;
+    border-left: 1px solid #fff;
+    border-right: 1px solid #000;
+    border-bottom: 1px solid #000;
+    cursor: pointer;
+}
+.pixel-alert__close:active {
+    border-top: 1px solid #000;
+    border-left: 1px solid #000;
+    border-bottom: 1px solid #fff;
+    border-right: 1px solid #fff;
+}
+
+.pixel-alert__body {
+    padding: 1rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+}
+
+.pixel-alert__icon-large {
+    font-size: 2rem;
+}
+.pixel-alert--info .pixel-alert__icon-large { color: #000080; }
+.pixel-alert--warning .pixel-alert__icon-large { color: #ffa500; }
+.pixel-alert--error .pixel-alert__icon-large { color: #ff0000; }
+.pixel-alert--success .pixel-alert__icon-large { color: #008000; }
+
+.pixel-alert__content p {
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.pixel-alert__footer {
+    display: flex;
+    justify-content: center;
+    padding: 0 1rem 1rem;
+}
+
+.pixel-alert__btn {
+    background: #c0c0c0;
+    border-top: 1px solid #fff;
+    border-left: 1px solid #fff;
+    border-right: 1px solid #000;
+    border-bottom: 1px solid #000;
+    padding: 4px 1.5rem;
+    cursor: pointer;
+    font-size: 0.875rem;
+    color: #000;
+    text-decoration: none;
+    display: inline-block;
+}
+.pixel-alert__btn:active {
+    border: 1px solid #000;
+    border-bottom: 1px solid #fff;
+    border-right: 1px solid #fff;
+    transform: translate(1px, 1px);
+}
+.pixel-alert__btn:focus {
+    outline: 1px dotted #000;
+    outline-offset: -4px;
+}
+
+/* ==========================================================================
+   Pixel Mobile Nav Widget (Floating Retro Bar)
+   ========================================================================== */
+.pixel-mobile-nav {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: auto;
+    z-index: 9999;
+    max-width: 90%;
+}
+
+.pixel-mobile-nav__container {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    background: var(--pixel-dark, #1a1a2e);
+    border: 4px solid var(--pixel-white, #eeeeee);
+    padding: 0.5rem 1.5rem;
+    box-shadow: 8px 8px 0 rgba(0,0,0,0.5);
+    border-radius: 0; /* Strict pixel edges */
+}
+
+.pixel-mobile-nav__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: var(--pixel-gray, #aaaaaa);
+    padding: 0.5rem;
+    min-width: 60px;
+    position: relative;
+    transition: all 0.1s steps(2);
+}
+
+.pixel-mobile-nav__icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pixel-mobile-nav__icon svg {
+    width: 1.5rem;
+    height: 1.5rem;
+    fill: currentColor;
+}
+
+.pixel-mobile-nav__label {
+    font-family: var(--font-pixel, 'Press Start 2P', cursive);
+    font-size: 0.4rem;
+    text-transform: uppercase;
+    margin-top: 4px;
+    opacity: 0.8;
+}
+
+.pixel-mobile-nav__item:hover {
+    transform: translateY(-4px);
+    color: var(--pixel-cyan, #00f5d4);
+}
+
+.pixel-mobile-nav__item:active {
+    transform: translateY(-2px);
+}
+
+.pixel-mobile-nav__item.active {
+    color: var(--pixel-yellow, #fee440);
+    position: relative;
+    top: -6px;
+}
+
+.pixel-mobile-nav__item.active .pixel-mobile-nav__icon {
+    text-shadow: 2px 2px 0 #000;
+}
+
+/* "Glitch" active indicator */
+.pixel-mobile-nav__item.active::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 6px;
+    height: 6px;
+    background: var(--pixel-pink, #f15bb5);
+    box-shadow: -8px 0 var(--pixel-cyan, #00f5d4), 8px 0 var(--pixel-cyan, #00f5d4);
+}
+
+@media (max-width: 480px) {
+    .pixel-mobile-nav {
+        bottom: 1rem;
+        width: 95%;
+    }
+    .pixel-mobile-nav__container {
+        gap: 0.5rem;
+        padding: 0.5rem;
+        justify-content: space-around;
+        width: 100%;
+    }
+    .pixel-mobile-nav__item {
+        min-width: auto;
+        flex: 1;
+    }
+}
+
+/* ==========================================================================
+   Pixel Tabs Widget
+   ========================================================================== */
+.pixel-tabs {
+    margin-bottom: 2rem;
+}
+
+.pixel-tabs__header {
+    display: flex;
+    gap: 4px;
+    margin-bottom: -4px; /* Connect to body */
+    overflow-x: auto;
+    padding-bottom: 4px; /* Scrollbar space if needed */
+}
+
+.pixel-tabs__tab {
+    background: var(--pixel-dark, #1a1a2e);
+    border-top: 4px solid var(--pixel-gray, #4a4a6a);
+    border-left: 4px solid var(--pixel-gray, #4a4a6a);
+    border-right: 4px solid var(--pixel-gray, #4a4a6a);
+    padding: 0.75rem 1.5rem;
+    cursor: pointer;
+    position: relative;
+    top: 4px;
+    transition: top 0.2s;
+}
+
+.pixel-tabs__tab.active {
+    background: var(--pixel-dark, #1a1a2e);
+    border-color: var(--pixel-white, #eeeeee);
+    top: 0;
+    z-index: 2;
+    padding-bottom: 1rem; /* Extend to cover border */
+}
+
+.pixel-tabs__text {
+    font-family: var(--font-pixel, 'Press Start 2P', cursive);
+    font-size: 0.75rem;
+    color: var(--pixel-gray, #aaaaaa);
+    text-transform: uppercase;
+}
+.pixel-tabs__tab.active .pixel-tabs__text {
+    color: var(--pixel-cyan, #00f5d4);
+}
+
+.pixel-tabs__body {
+    border: 4px solid var(--pixel-white, #eeeeee);
+    background: var(--pixel-dark, #1a1a2e);
+    padding: 1.5rem;
+    position: relative;
+    z-index: 1;
+    box-shadow: 8px 8px 0 rgba(0,0,0,0.5);
+    transition: height 0.3s ease;
+    overflow: hidden; /* Fix content overflowing during animation */
+    box-sizing: border-box;
+}
+
+.pixel-tabs__content {
+    display: none;
+    animation: fadeIn 0.5s;
+    box-sizing: border-box; /* Ensure padding doesn't widen element */
+    color: var(--pixel-white, #eeeeee);
+    font-family: var(--font-retro, 'VT323', monospace);
+    font-size: 1.125rem;
+    line-height: 1.6;
+}
+
+.pixel-tabs__content.active {
+    display: block;
+}
+
+@keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* ==========================================================================
+   Pixel Counter Widget
+   ========================================================================== */
+.pixel-stats-grid {
+    display: grid;
+    gap: 2rem;
+}
+
+.pixel-stats-grid.cols-1 { grid-template-columns: 1fr; }
+.pixel-stats-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+.pixel-stats-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.pixel-stats-grid.cols-4 { grid-template-columns: repeat(4, 1fr); }
+
+.pixel-stat-item {
+    background: rgba(26, 26, 46, 0.8);
+    border: 4px solid var(--pixel-white, #eeeeee);
+    padding: 1.5rem;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    backdrop-filter: blur(2px);
+}
+
+.pixel-stat-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 8px 8px 0 var(--pixel-cyan, #00f5d4);
+}
+
+.pixel-stat-item__number {
+    display: block;
+    font-family: var(--font-pixel, 'Press Start 2P', cursive);
+    font-size: 2.5rem;
+    color: var(--pixel-yellow, #fee440);
+    margin-bottom: 0.5rem;
+    text-shadow: 4px 4px 0 #000;
+}
+
+.pixel-stat-item__label {
+    display: block;
+    font-family: var(--font-retro, 'VT323', monospace);
+    font-size: 1.5rem;
+    color: var(--pixel-white, #eeeeee);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+@media (max-width: 768px) {
+    .pixel-stats-grid.cols-2,
+    .pixel-stats-grid.cols-3,
+    .pixel-stats-grid.cols-4 {
+        grid-template-columns: 1fr; /* Stack on mobile */
+    }
+    
+    .pixel-stat-item__number {
+        font-size: 2rem;
+    }
+}
+
+/* Hide Default Elementor Nav Menu on Mobile when Pixel Mobile Nav is active */
+@media (max-width: 768px) {
+    .elementor-widget-nav-menu .elementor-nav-menu--main {
+        display: none !important;
+    }
+    /* Hide the hamburger toggle too if you want complete replacement */
+    .elementor-widget-nav-menu .elementor-menu-toggle {
+        display: none !important;
+    }
+}
+
+/* Simerling Splendid Glow Animation for Pixel Card */
+@keyframes splendid-glow {
+    0% {
+        box-shadow: 0 0 5px var(--pixel-cyan, #00f5d4),
+                    0 0 10px var(--pixel-cyan, #00f5d4),
+                    0 0 20px var(--pixel-cyan, #00f5d4);
+        border-color: var(--pixel-white, #fff);
+    }
+    50% {
+        box-shadow: 0 0 10px var(--pixel-pink, #f15bb5),
+                    0 0 20px var(--pixel-pink, #f15bb5),
+                    0 0 30px var(--pixel-pink, #f15bb5);
+        border-color: var(--pixel-pink, #f15bb5);
+    }
+    100% {
+        box-shadow: 0 0 5px var(--pixel-cyan, #00f5d4),
+                    0 0 10px var(--pixel-cyan, #00f5d4),
+                    0 0 20px var(--pixel-cyan, #00f5d4);
+        border-color: var(--pixel-white, #fff);
+    }
+}
+
+.pixel-card--glow {
+    position: relative;
+    animation: splendid-glow 3s infinite alternate;
+    transition: transform 0.3s;
+    background: rgba(26, 26, 46, 0.9);
+}
+
+.pixel-card--glow:hover {
+    transform: translateY(-5px) scale(1.02);
+}
+
+/* Splendid Glow Animation */
+@keyframes splendidGlow {
+    0% { box-shadow: 0 0 5px #00f5d4, 0 0 10px #00f5d4; border-color: #00f5d4; }
+    50% { box-shadow: 0 0 20px #ff00ff, 0 0 30px #ff00ff; border-color: #ff00ff; }
+    100% { box-shadow: 0 0 5px #00f5d4, 0 0 10px #00f5d4; border-color: #00f5d4; }
+}
+
+.pixel-card.glow {
+    animation: splendidGlow 2s infinite alternate;
+}
+
+/* Service Card Style */
+.service-card, .pixel-card.service {
+    background: var(--pixel-dark, #1a1a2e);
+    border: 2px solid var(--pixel-cyan, #00f5d4);
+    padding: 2rem;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    height: 100%;
+}
+
+.service-card:hover, .pixel-card.service:hover {
+    transform: translateY(-5px);
+    box-shadow: 8px 8px 0 var(--pixel-pink, #ff00ff);
+}
+
+.service-card__icon, .pixel-card.service .pixel-card__icon {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    display: inline-block;
+}
+
+.service-card__title, .pixel-card.service .pixel-card__title {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 1.2rem;
+    color: var(--pixel-cyan, #00f5d4);
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+}
+
+.service-card__description, .pixel-card.service .pixel-card__description {
+    font-family: 'Roboto', sans-serif;
+    color: #e0e0e0;
+    line-height: 1.6;
+}
+
+/* Glitch Effect */
+.glitch {
+    position: relative;
+}
+
+.glitch::before,
+.glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--pixel-dark, #1a1a2e); /* Ensure background matches to hide original */
+}
+
+.glitch::before {
+    left: 2px;
+    text-shadow: -2px 0 #ff00c1;
+    clip: rect(44px, 450px, 56px, 0);
+    animation: glitch-anim 5s infinite linear alternate-reverse;
+}
+
+.glitch::after {
+    left: -2px;
+    text-shadow: -2px 0 #00fff9;
+    clip: rect(44px, 450px, 56px, 0);
+    animation: glitch-anim2 5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+    0% { clip: rect(11px, 9999px, 86px, 0); }
+    5% { clip: rect(56px, 9999px, 9px, 0); }
+    10% { clip: rect(78px, 9999px, 83px, 0); }
+    15% { clip: rect(98px, 9999px, 20px, 0); }
+    20% { clip: rect(85px, 9999px, 5px, 0); }
+    25% { clip: rect(21px, 9999px, 63px, 0); }
+    30% { clip: rect(31px, 9999px, 35px, 0); }
+    35% { clip: rect(57px, 9999px, 27px, 0); }
+    40% { clip: rect(36px, 9999px, 49px, 0); }
+    45% { clip: rect(42px, 9999px, 40px, 0); }
+    50% { clip: rect(3px, 9999px, 7px, 0); }
+    55% { clip: rect(15px, 9999px, 19px, 0); }
+    60% { clip: rect(99px, 9999px, 82px, 0); }
+    65% { clip: rect(56px, 9999px, 7px, 0); }
+    70% { clip: rect(69px, 9999px, 23px, 0); }
+    75% { clip: rect(10px, 9999px, 27px, 0); }
+    80% { clip: rect(5px, 9999px, 58px, 0); }
+    85% { clip: rect(29px, 9999px, 57px, 0); }
+    90% { clip: rect(55px, 9999px, 2px, 0); }
+    95% { clip: rect(30px, 9999px, 91px, 0); }
+    100% { clip: rect(27px, 9999px, 7px, 0); }
+}
+
+@keyframes glitch-anim2 {
+    0% { clip: rect(28px, 9999px, 31px, 0); }
+    5% { clip: rect(66px, 9999px, 70px, 0); }
+    10% { clip: rect(20px, 9999px, 28px, 0); }
+    15% { clip: rect(3px, 9999px, 30px, 0); }
+    20% { clip: rect(55px, 9999px, 2px, 0); }
+    25% { clip: rect(28px, 9999px, 54px, 0); }
+    30% { clip: rect(65px, 9999px, 76px, 0); }
+    35% { clip: rect(30px, 9999px, 46px, 0); }
+    40% { clip: rect(64px, 9999px, 27px, 0); }
+    45% { clip: rect(67px, 9999px, 47px, 0); }
+    50% { clip: rect(48px, 9999px, 63px, 0); }
+    55% { clip: rect(92px, 9999px, 24px, 0); }
+    60% { clip: rect(32px, 9999px, 19px, 0); }
+    65% { clip: rect(4px, 9999px, 53px, 0); }
+    70% { clip: rect(3px, 9999px, 90px, 0); }
+    75% { clip: rect(77px, 9999px, 30px, 0); }
+    80% { clip: rect(9px, 9999px, 98px, 0); }
+    85% { clip: rect(49px, 9999px, 74px, 0); }
+    90% { clip: rect(94px, 9999px, 22px, 0); }
+    95% { clip: rect(80px, 9999px, 7px, 0); }
+    100% { clip: rect(87px, 9999px, 25px, 0); }
+}
+
+/* ==========================================================================
+   Elementor Container Dark/Light Mode Support
+   ========================================================================== */
+
+/* Default Elementor Container styling with theme colors */
+.e-con,
+.elementor-section,
+.elementor-container {
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Light mode defaults for containers - Bright Purple theme */
+.e-con[data-settings*="background_background"],
+.e-con.e-con-boxed,
+.e-con.e-con-full,
+.elementor-section.pixel-section,
+.pixel-container {
+    background-color: var(--pixel-card-bg, #9b5de5);
+    color: var(--pixel-text, #ffffff);
+}
+
+/* Dark mode container styles */
+body.dark-mode .e-con,
+body.dark-mode .elementor-section,
+body.dark-mode .elementor-container {
+    background-color: var(--pixel-card-bg, #1a1a2e);
+    color: var(--pixel-text, #eeeeee);
+}
+
+/* Generic Pixel Theme container class */
+.pixel-section {
+    background-color: #9b5de5;
+    color: #ffffff;
+    padding: 2rem;
+}
+
+body.dark-mode .pixel-section {
+    background-color: #1a1a2e;
+    color: #eeeeee;
+}
+
+body.dark-mode .e-con h1,
+body.dark-mode .e-con h2,
+body.dark-mode .e-con h3,
+body.dark-mode .e-con h4,
+body.dark-mode .e-con h5,
+body.dark-mode .e-con h6,
+body.dark-mode .e-con p,
+body.dark-mode .e-con span,
+body.dark-mode .e-con li {
+    color: inherit;
+}
+
+/* ==========================================================================
+   Header Button - Hide on Mobile View
+   ========================================================================== */
+
+/* Hide header buttons on mobile when Mobile Nav is used */
+@media (max-width: 768px) {
+    /* Hide all buttons in Elementor header */
+    .elementor-location-header .elementor-widget-button,
+    .elementor-location-header .pixel-button,
+    .site-header .header-button,
+    .site-header button:not(.menu-toggle),
+    header .elementor-widget-button,
+    header .pixel-button,
+    .e-con--header .elementor-widget-button,
+    .e-con--header .pixel-button {
+        display: none !important;
+    }
+
+    /* Also hide the theme menu toggle if Elementor header exists */
+    .site-header .menu-toggle {
+        display: none !important;
+    }
+}
+

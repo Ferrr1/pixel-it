@@ -1,0 +1,536 @@
+/**
+ * Additional styles for Pixel IT Theme
+ * 
+ * @package PixelITTheme
+ */
+
+/* ==========================================================================
+   Additional Pixel Effects
+   ========================================================================== */
+
+/* Glitch Effect for Headers */
+.glitch {
+    position: relative;
+}
+
+.glitch::before,
+.glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.glitch::before {
+    left: 2px;
+    text-shadow: -2px 0 var(--pixel-pink);
+    clip: rect(24px, 550px, 90px, 0);
+    animation: glitch-anim 2s infinite linear alternate-reverse;
+}
+
+.glitch::after {
+    left: -2px;
+    text-shadow: 2px 0 var(--pixel-cyan);
+    clip: rect(85px, 550px, 140px, 0);
+    animation: glitch-anim 3s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim {
+    0% { clip: rect(31px, 9999px, 94px, 0); }
+    10% { clip: rect(112px, 9999px, 76px, 0); }
+    20% { clip: rect(85px, 9999px, 77px, 0); }
+    30% { clip: rect(27px, 9999px, 97px, 0); }
+    40% { clip: rect(64px, 9999px, 98px, 0); }
+    50% { clip: rect(61px, 9999px, 85px, 0); }
+    60% { clip: rect(99px, 9999px, 114px, 0); }
+    70% { clip: rect(34px, 9999px, 115px, 0); }
+    80% { clip: rect(98px, 9999px, 129px, 0); }
+    90% { clip: rect(43px, 9999px, 96px, 0); }
+    100% { clip: rect(82px, 9999px, 68px, 0); }
+}
+
+/* Typing Animation */
+.typewriter {
+    overflow: hidden;
+    border-right: 3px solid var(--pixel-cyan);
+    white-space: nowrap;
+    animation: 
+        typing 3.5s steps(40, end),
+        blink-caret .75s step-end infinite;
+}
+
+@keyframes typing {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+@keyframes blink-caret {
+    from, to { border-color: transparent; }
+    50% { border-color: var(--pixel-cyan); }
+}
+
+/* CRT Glow Effect */
+.crt-glow {
+    text-shadow: 
+        0 0 5px var(--pixel-cyan),
+        0 0 10px var(--pixel-cyan),
+        0 0 20px var(--pixel-cyan),
+        0 0 40px var(--pixel-purple);
+}
+
+/* Neon Box */
+.neon-box {
+    border: 2px solid var(--pixel-cyan);
+    box-shadow: 
+        0 0 5px var(--pixel-cyan),
+        0 0 10px var(--pixel-cyan),
+        inset 0 0 5px var(--pixel-cyan);
+}
+
+/* ==========================================================================
+   Service Cards for IT Services
+   ========================================================================== */
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--space-4);
+    padding: var(--space-4) 0;
+}
+
+.service-card {
+    background: linear-gradient(135deg, var(--pixel-dark) 0%, var(--pixel-black) 100%);
+    border: 4px solid var(--pixel-purple);
+    padding: var(--space-5);
+    text-align: center;
+    transition: all var(--transition-fast);
+    position: relative;
+    overflow: hidden;
+}
+
+.service-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        45deg,
+        transparent,
+        transparent 40%,
+        rgba(155, 93, 229, 0.1) 50%,
+        transparent 60%,
+        transparent
+    );
+    animation: shine 3s infinite;
+}
+
+@keyframes shine {
+    0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+    100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--pixel-cyan);
+    box-shadow: 
+        0 8px 0 var(--pixel-purple),
+        0 0 20px rgba(0, 245, 212, 0.3);
+}
+
+.service-card__icon {
+    font-size: 3rem;
+    margin-bottom: var(--space-3);
+    display: block;
+}
+
+.service-card__title {
+    font-family: var(--font-pixel);
+    font-size: var(--font-size-xs);
+    color: var(--pixel-cyan);
+    margin-bottom: var(--space-2);
+}
+
+.service-card__description {
+    font-family: var(--font-retro);
+    color: var(--pixel-white);
+    font-size: var(--font-size-base);
+}
+
+/* ==========================================================================
+   Hero Section
+   ========================================================================== */
+.pixel-hero {
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: var(--space-6);
+    background: 
+        linear-gradient(to bottom, rgba(13, 13, 13, 0.8), rgba(26, 26, 46, 0.9)),
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 2px,
+            rgba(0, 245, 212, 0.03) 2px,
+            rgba(0, 245, 212, 0.03) 4px
+        );
+}
+
+.pixel-hero__title {
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    color: var(--pixel-cyan);
+    text-shadow: 4px 4px 0 var(--pixel-purple);
+    margin-bottom: var(--space-4);
+}
+
+.pixel-hero__subtitle {
+    font-family: var(--font-retro);
+    font-size: var(--font-size-xl);
+    color: var(--pixel-white);
+    margin-bottom: var(--space-5);
+}
+
+/* ==========================================================================
+   Stats Counter
+   ========================================================================== */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: var(--space-4);
+    text-align: center;
+}
+
+.stat-item {
+    padding: var(--space-4);
+    border: 2px solid var(--pixel-gray);
+}
+
+.stat-item__number {
+    font-family: var(--font-pixel);
+    font-size: var(--font-size-2xl);
+    color: var(--pixel-yellow);
+    display: block;
+    margin-bottom: var(--space-2);
+}
+
+.stat-item__label {
+    font-family: var(--font-pixel);
+    font-size: var(--font-size-xs);
+    color: var(--pixel-white);
+    text-transform: uppercase;
+}
+
+/* ==========================================================================
+   Pagination Styles
+   ========================================================================== */
+.navigation.pagination {
+    margin-top: var(--space-5);
+}
+
+.nav-links {
+    display: flex;
+    gap: var(--space-2);
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.page-numbers {
+    font-family: var(--font-pixel);
+    font-size: var(--font-size-xs);
+    padding: var(--space-2) var(--space-3);
+    background: var(--pixel-dark);
+    border: 2px solid var(--pixel-white);
+    color: var(--pixel-white);
+    text-decoration: none;
+    transition: all var(--transition-fast);
+}
+
+.page-numbers:hover,
+.page-numbers.current {
+    background: var(--pixel-cyan);
+    color: var(--pixel-black);
+    border-color: var(--pixel-cyan);
+}
+
+/* ==========================================================================
+   Comments
+   ========================================================================== */
+.comments-area {
+    margin-top: var(--space-6);
+    padding-top: var(--space-4);
+    border-top: var(--border-pixel);
+}
+
+.comments-title {
+    font-size: var(--font-size-sm);
+    color: var(--pixel-cyan);
+    margin-bottom: var(--space-4);
+}
+
+.comment-list {
+    list-style: none;
+}
+
+.comment {
+    background: var(--pixel-dark);
+    border: 2px solid var(--pixel-gray);
+    padding: var(--space-3);
+    margin-bottom: var(--space-3);
+}
+
+.comment-author {
+    font-family: var(--font-pixel);
+    font-size: var(--font-size-xs);
+    color: var(--pixel-pink);
+}
+
+.comment-content {
+    margin-top: var(--space-2);
+}
+
+/* ==========================================================================
+   Search Form
+   ========================================================================== */
+.search-form {
+    display: flex;
+    gap: var(--space-2);
+    max-width: 400px;
+}
+
+.search-form .search-field {
+    flex: 1;
+}
+
+.search-form .search-submit {
+    flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Widget Styles
+   ========================================================================== */
+.widget {
+    margin-bottom: var(--space-4);
+}
+
+.widget-title {
+    font-family: var(--font-pixel);
+    font-size: var(--font-size-xs);
+    color: var(--pixel-cyan);
+    margin-bottom: var(--space-3);
+    padding-bottom: var(--space-2);
+    border-bottom: 2px solid var(--pixel-gray);
+}
+
+.widget ul {
+    list-style: none;
+}
+
+.widget li {
+    padding: var(--space-1) 0;
+    border-bottom: 1px solid var(--pixel-gray);
+}
+
+.widget li:last-child {
+    border-bottom: none;
+}
+
+.widget a {
+    color: var(--pixel-white);
+}
+
+.widget a:hover {
+    color: var(--pixel-cyan);
+}
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+@media (max-width: 768px) {
+    :root {
+        --font-size-base: 0.875rem;
+        --font-size-lg: 1rem;
+        --font-size-xl: 1.25rem;
+    }
+    
+    .pixel-hero {
+        min-height: 60vh;
+        padding: var(--space-4);
+    }
+    
+    .service-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .footer-widgets {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 { font-size: var(--font-size-base); }
+    h2 { font-size: var(--font-size-sm); }
+    
+    .pixel-btn {
+        font-size: 0.5rem;
+        padding: var(--space-2) var(--space-3);
+    }
+}
+
+/* ==========================================================================
+   Front Page Specific Styles
+   ========================================================================== */
+
+/* Section Padding */
+.section-padding {
+    padding: var(--space-7) 0;
+}
+
+.section-title {
+    font-size: var(--font-size-lg);
+    margin-bottom: var(--space-5);
+    text-transform: uppercase;
+}
+
+/* Background Dark */
+.bg-dark {
+    background: var(--pixel-dark);
+}
+
+/* Hero Section Enhancements */
+.pixel-hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: var(--space-6);
+    background: 
+        linear-gradient(to bottom, rgba(13, 13, 13, 0.7), rgba(26, 26, 46, 0.9)),
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 2px,
+            rgba(0, 245, 212, 0.03) 2px,
+            rgba(0, 245, 212, 0.03) 4px
+        );
+}
+
+.pixel-hero__content {
+    max-width: 800px;
+}
+
+.pixel-hero__title {
+    font-size: clamp(1rem, 4vw, 2rem);
+    color: var(--pixel-cyan);
+    text-shadow: 4px 4px 0 var(--pixel-purple);
+    margin-bottom: var(--space-4);
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.pixel-hero__subtitle {
+    font-family: var(--font-retro);
+    font-size: var(--font-size-lg);
+    color: var(--pixel-white);
+    margin-bottom: var(--space-5);
+}
+
+.pixel-hero__actions {
+    display: flex;
+    gap: var(--space-3);
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* About Section */
+.about-grid {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.about-content p {
+    font-size: var(--font-size-lg);
+    line-height: 1.8;
+    margin-bottom: var(--space-3);
+}
+
+/* Contact Section */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: var(--space-5);
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.contact-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.contact-item {
+    text-align: center;
+}
+
+.contact-icon {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: var(--space-2);
+}
+
+.contact-item h4 {
+    font-family: var(--font-pixel);
+    font-size: var(--font-size-xs);
+    margin-bottom: var(--space-1);
+}
+
+.contact-form-wrapper {
+    padding: var(--space-5);
+}
+
+.form-group {
+    margin-bottom: var(--space-4);
+}
+
+.form-group label {
+    font-family: var(--font-pixel);
+    font-size: var(--font-size-xs);
+    color: var(--pixel-cyan);
+    display: block;
+    margin-bottom: var(--space-2);
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+}
+
+@media (max-width: 768px) {
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .contact-info {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .contact-item {
+        flex: 1;
+        min-width: 120px;
+    }
+    
+    .pixel-hero {
+        min-height: 80vh;
+    }
+}

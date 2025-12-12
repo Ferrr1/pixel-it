@@ -1,0 +1,50 @@
+/* ==========================================================================
+   Accessibility
+   ========================================================================== */
+.screen-reader-text {
+  border: 0;
+  clip: rect(1px, 1px, 1px, 1px);
+  clip-path: inset(50%);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  width: 1px;
+  word-wrap: normal !important;
+}
+
+.skip-link:focus {
+  background-color: var(--pixel-white);
+  color: var(--pixel-dark);
+  display: block;
+  font-family: var(--font-pixel);
+  font-size: var(--font-size-base);
+  height: auto;
+  left: 50%;
+  padding: var(--space-3);
+  text-decoration: none;
+  top: 0;
+  width: auto;
+  z-index: 100000;
+  transform: translateX(-50%);
+  clip: auto !important;
+  clip-path: none !important;
+}
+
+/* Keyboard Focus */
+*:focus-visible {
+  outline: 2px dashed var(--pixel-cyan);
+  outline-offset: 2px;
+}
+
+/* Content Links */
+.site-content p a {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.site-content p a:hover {
+  text-decoration: none;
+}

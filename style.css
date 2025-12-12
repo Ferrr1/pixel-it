@@ -1,0 +1,768 @@
+/*
+Theme Name: Pixel IT
+Theme URI: https://github.com/Ferrr1/pixel-it
+Author: Feri Setya
+Author URI: https://github.com/Ferrr1
+Description: A pixelated/retro gaming style WordPress theme with full Elementor support. Perfect for IT services, web development, and tech consulting businesses.
+Version: 1.0.0
+Requires at least: 6.0
+Tested up to: 6.4
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: pixel-it
+Tags: custom-logo, custom-menu, featured-images, full-width-template, theme-options, translation-ready, one-column, two-columns, right-sidebar
+
+Pixel IT - A retro 8-bit inspired theme for modern IT businesses.
+Copyright (C) 2025 Feri Setya
+This theme is licensed under the GNU General Public License v2 or later.
+*/
+
+/* ==========================================================================
+   CSS Variables - 8-bit Color Palette
+   ========================================================================== */
+:root {
+  /* Colors */
+  --pixel-black: #0d0d0d;
+  --pixel-dark: #1a1a2e;
+  --pixel-purple: #9b5de5;
+  --pixel-pink: #f15bb5;
+  --pixel-cyan: #00f5d4;
+  --pixel-yellow: #fee440;
+  --pixel-green: #00ff00;
+  --pixel-white: #eeeeee;
+  --pixel-gray: #4a4a6a;
+
+  /* Typography */
+  --font-pixel: "Press Start 2P", cursive;
+  --font-retro: "VT323", monospace;
+  --font-size-xs: 0.625rem;
+  --font-size-sm: 0.75rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 2rem;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2rem;
+  --space-6: 3rem;
+  --space-7: 4rem;
+
+  /* Borders */
+  --border-pixel: 4px solid var(--pixel-white);
+  --border-radius: 0;
+
+  /* Shadows */
+  --shadow-pixel: 4px 4px 0 var(--pixel-black);
+  --shadow-pixel-colored: 4px 4px 0 var(--pixel-purple),
+    8px 8px 0 var(--pixel-pink);
+
+  /* Transitions */
+  --transition-fast: 0.1s ease;
+  --transition-normal: 0.3s ease;
+}
+
+/* ==========================================================================
+   Reset & Base
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+body {
+  font-family: var(--font-retro);
+  font-size: var(--font-size-lg);
+  line-height: 1.6;
+  color: var(--pixel-white);
+  background-color: var(--pixel-black);
+  min-height: 100vh;
+}
+
+/* ==========================================================================
+   Typography
+   ========================================================================== */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-pixel);
+  font-weight: 400;
+  line-height: 1.4;
+  margin-bottom: var(--space-3);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+h1 {
+  font-size: var(--font-size-xl);
+}
+h2 {
+  font-size: var(--font-size-lg);
+}
+h3 {
+  font-size: var(--font-size-base);
+}
+h4 {
+  font-size: var(--font-size-sm);
+}
+h5,
+h6 {
+  font-size: var(--font-size-xs);
+}
+
+p {
+  margin-bottom: var(--space-3);
+}
+
+a {
+  color: var(--pixel-cyan);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--pixel-yellow);
+  text-shadow: 0 0 10px var(--pixel-yellow);
+}
+
+/* ==========================================================================
+   Layout
+   ========================================================================== */
+.site-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-4);
+}
+
+.site-content {
+  padding: var(--space-6) 0;
+}
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+.site-header {
+  background: var(--pixel-dark);
+  border-bottom: var(--border-pixel);
+  padding: var(--space-3) 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.header-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-4);
+}
+
+.site-logo {
+  font-family: var(--font-pixel);
+  font-size: var(--font-size-sm);
+  color: var(--pixel-cyan);
+  text-decoration: none;
+}
+
+.site-logo:hover {
+  color: var(--pixel-pink);
+  text-shadow: 0 0 20px var(--pixel-pink);
+}
+
+/* Navigation */
+.main-navigation {
+  display: flex;
+  align-items: center;
+}
+
+.main-navigation ul {
+  display: flex;
+  list-style: none;
+  gap: var(--space-4);
+}
+
+.main-navigation a {
+  font-family: var(--font-pixel);
+  font-size: var(--font-size-xs);
+  color: var(--pixel-white);
+  text-decoration: none;
+  padding: var(--space-2) var(--space-3);
+  border: 2px solid transparent;
+  transition: all var(--transition-fast);
+}
+
+.main-navigation a:hover,
+.main-navigation .current-menu-item a {
+  color: var(--pixel-cyan);
+  border-color: var(--pixel-cyan);
+  box-shadow: var(--shadow-pixel);
+}
+
+/* Mobile Menu Toggle */
+.menu-toggle {
+  display: none;
+  background: transparent;
+  border: 2px solid var(--pixel-white);
+  color: var(--pixel-white);
+  font-family: var(--font-pixel);
+  font-size: var(--font-size-xs);
+  padding: var(--space-2) var(--space-3);
+  cursor: pointer;
+}
+
+.menu-toggle:hover {
+  background: var(--pixel-cyan);
+  color: var(--pixel-black);
+}
+
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+  }
+
+  .main-navigation ul {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: var(--pixel-dark);
+    flex-direction: column;
+    padding: var(--space-3);
+    border-bottom: var(--border-pixel);
+  }
+
+  .main-navigation.active ul {
+    display: flex;
+  }
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.site-footer {
+  background: var(--pixel-dark);
+  border-top: var(--border-pixel);
+  padding: var(--space-5) 0 var(--space-3);
+  margin-top: auto;
+}
+
+.footer-widgets {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--space-5);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-4) var(--space-4);
+}
+
+.footer-widget h3 {
+  color: var(--pixel-cyan);
+  font-size: var(--font-size-xs);
+  margin-bottom: var(--space-3);
+}
+
+.site-info {
+  text-align: center;
+  padding-top: var(--space-3);
+  border-top: 2px solid var(--pixel-gray);
+  font-family: var(--font-pixel);
+  font-size: var(--font-size-xs);
+  color: var(--pixel-gray);
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+.pixel-btn,
+.button,
+button[type="submit"],
+input[type="submit"] {
+  display: inline-block;
+  font-family: var(--font-pixel);
+  font-size: var(--font-size-xs);
+  background: var(--pixel-cyan);
+  color: var(--pixel-black);
+  border: none;
+  padding: var(--space-3) var(--space-4);
+  cursor: pointer;
+  box-shadow: var(--shadow-pixel);
+  transition: transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.pixel-btn:hover,
+.button:hover,
+button[type="submit"]:hover,
+input[type="submit"]:hover {
+  color: var(--pixel-white);
+  background: var(--pixel-yellow);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--pixel-black);
+}
+
+.pixel-btn:active,
+.button:active,
+button[type="submit"]:active,
+input[type="submit"]:active {
+  transform: translate(4px, 4px);
+  box-shadow: none;
+}
+
+.pixel-btn--secondary {
+  background: var(--pixel-purple);
+  color: var(--pixel-white);
+}
+
+.pixel-btn--outline {
+  background: transparent;
+  border: 4px solid var(--pixel-cyan);
+  color: var(--pixel-cyan);
+}
+
+.pixel-btn--outline:hover {
+  background: var(--pixel-cyan);
+  color: var(--pixel-black);
+}
+
+/* ==========================================================================
+   Cards & Boxes
+   ========================================================================== */
+.pixel-card {
+  background: var(--pixel-dark);
+  border: var(--border-pixel);
+  padding: var(--space-4);
+  box-shadow: var(--shadow-pixel-colored);
+  transition: transform var(--transition-fast);
+}
+
+.pixel-card:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: 8px 8px 0 var(--pixel-purple), 12px 12px 0 var(--pixel-pink);
+}
+
+.pixel-card__title {
+  font-size: var(--font-size-sm);
+  color: var(--pixel-cyan);
+  margin-bottom: var(--space-2);
+}
+
+.pixel-card__content {
+  color: var(--pixel-white);
+}
+
+/* ==========================================================================
+   Posts & Archives
+   ========================================================================== */
+.posts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--space-5);
+}
+
+.post-card {
+  background: var(--pixel-dark);
+  border: var(--border-pixel);
+  overflow: hidden;
+  box-shadow: var(--shadow-pixel);
+  transition: all var(--transition-fast);
+}
+
+.post-card:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: 8px 8px 0 var(--pixel-purple);
+}
+
+.post-card__thumbnail {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-bottom: var(--border-pixel);
+}
+
+.post-card__content {
+  padding: var(--space-4);
+}
+
+.post-card__title {
+  font-size: var(--font-size-xs);
+  margin-bottom: var(--space-2);
+}
+
+.post-card__title a {
+  color: var(--pixel-cyan);
+}
+
+.post-card__meta {
+  font-size: var(--font-size-sm);
+  color: var(--pixel-gray);
+  margin-bottom: var(--space-2);
+}
+
+.post-card__excerpt {
+  color: var(--pixel-white);
+  margin-bottom: var(--space-3);
+}
+
+/* Single Post */
+.single-post {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.single-post__header {
+  margin-bottom: var(--space-5);
+  padding-bottom: var(--space-3);
+  border-bottom: var(--border-pixel);
+}
+
+.single-post__title {
+  font-size: var(--font-size-lg);
+  color: var(--pixel-cyan);
+}
+
+.single-post__content {
+  line-height: 1.8;
+}
+
+.single-post__content img {
+  max-width: 100%;
+  height: auto;
+  border: var(--border-pixel);
+  margin: var(--space-4) 0;
+}
+
+/* ==========================================================================
+   Forms
+   ========================================================================== */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="search"],
+textarea {
+  font-family: var(--font-retro);
+  font-size: var(--font-size-base);
+  background: var(--pixel-dark);
+  border: var(--border-pixel);
+  color: var(--pixel-white);
+  padding: var(--space-2) var(--space-3);
+  width: 100%;
+  transition: border-color var(--transition-fast);
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+input[type="search"]:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--pixel-cyan);
+  box-shadow: 0 0 10px var(--pixel-cyan);
+}
+
+/* ==========================================================================
+   404 Page - Game Over Style
+   ========================================================================== */
+.error-404 {
+  text-align: center;
+  padding: var(--space-7) var(--space-4);
+}
+
+.error-404__title {
+  font-family: var(--font-pixel);
+  font-size: var(--font-size-2xl);
+  color: var(--pixel-pink);
+  text-shadow: 4px 4px 0 var(--pixel-purple);
+  margin-bottom: var(--space-4);
+  animation: blink 1s infinite;
+}
+
+.error-404__code {
+  font-family: var(--font-pixel);
+  font-size: 4rem;
+  color: var(--pixel-yellow);
+  text-shadow: 4px 4px 0 var(--pixel-black);
+  margin-bottom: var(--space-3);
+}
+
+.error-404__message {
+  font-size: var(--font-size-xl);
+  color: var(--pixel-white);
+  margin-bottom: var(--space-5);
+}
+
+@keyframes blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ==========================================================================
+   Scanline Effect (Optional)
+   ========================================================================== */
+.scanlines::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.15),
+    rgba(0, 0, 0, 0.15) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+  z-index: 9999;
+}
+
+/* ==========================================================================
+   Utilities
+   ========================================================================== */
+.text-center {
+  text-align: center;
+}
+.text-left {
+  text-align: left;
+}
+.text-right {
+  text-align: right;
+}
+
+.text-cyan {
+  color: var(--pixel-cyan);
+}
+.text-pink {
+  color: var(--pixel-pink);
+}
+.text-purple {
+  color: var(--pixel-purple);
+}
+.text-yellow {
+  color: var(--pixel-yellow);
+}
+.text-green {
+  color: var(--pixel-green);
+}
+
+.mt-1 {
+  margin-top: var(--space-1);
+}
+.mt-2 {
+  margin-top: var(--space-2);
+}
+.mt-3 {
+  margin-top: var(--space-3);
+}
+.mt-4 {
+  margin-top: var(--space-4);
+}
+.mt-5 {
+  margin-top: var(--space-5);
+}
+
+.mb-1 {
+  margin-bottom: var(--space-1);
+}
+.mb-2 {
+  margin-bottom: var(--space-2);
+}
+.mb-3 {
+  margin-bottom: var(--space-3);
+}
+.mb-4 {
+  margin-bottom: var(--space-4);
+}
+.mb-5 {
+  margin-bottom: var(--space-5);
+}
+
+/* ==========================================================================
+   Elementor Overrides
+   ========================================================================== */
+.elementor-page .site-content {
+  padding: 0;
+}
+
+.elementor-page.elementor-template-full-width .site-content,
+.elementor-page.elementor-template-canvas .site-content {
+  max-width: 100%;
+  padding: 0;
+}
+
+/* Elementor Widget Overrides */
+.elementor-widget-heading .elementor-heading-title {
+  font-family: var(--font-pixel);
+  text-transform: uppercase;
+}
+
+
+.elementor-widget-button .elementor-button {
+  font-family: var(--font-pixel);
+  box-shadow: var(--shadow-pixel);
+  border-radius: 0;
+}
+
+/* ==========================================================================
+   Accessibility
+   ========================================================================== */
+.screen-reader-text {
+  border: 0;
+  clip: rect(1px, 1px, 1px, 1px);
+  clip-path: inset(50%);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  width: 1px;
+  word-wrap: normal !important;
+}
+
+.skip-link:focus {
+  background-color: var(--pixel-white);
+  color: var(--pixel-black);
+  display: block;
+  font-family: var(--font-pixel);
+  font-size: var(--font-size-sm);
+  height: auto;
+  left: 1rem;
+  padding: 1rem;
+  text-decoration: none;
+  top: 1rem;
+  width: auto;
+  z-index: 100000;
+  clip: auto !important;
+  clip-path: none !important;
+  box-shadow: var(--shadow-pixel);
+  border: var(--border-pixel);
+}
+
+/* Keyboard Focus */
+a:focus,
+button:focus,
+input:focus,
+textarea:focus,
+select:focus {
+  outline: 2px dashed var(--pixel-cyan);
+  outline-offset: 4px;
+}
+
+/* Content Links */
+.site-content p a {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.site-content p a:hover {
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   WordPress Recommended CSS Classes
+   ========================================================================== */
+.wp-caption {
+  max-width: 100%;
+  margin-bottom: var(--space-3);
+}
+
+.wp-caption img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: var(--border-pixel);
+}
+
+.wp-caption-text {
+  font-family: var(--font-retro);
+  font-size: var(--font-size-sm);
+  color: var(--pixel-gray);
+  text-align: center;
+  padding: var(--space-2);
+  background: var(--pixel-dark);
+}
+
+.sticky {
+  position: relative;
+  border-left: 4px solid var(--pixel-cyan);
+}
+
+.sticky::before {
+  content: "★";
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  color: var(--pixel-yellow);
+  font-size: var(--font-size-lg);
+}
+
+.gallery-caption {
+  font-family: var(--font-retro);
+  font-size: var(--font-size-sm);
+  color: var(--pixel-gray);
+  text-align: center;
+}
+
+.bypostauthor {
+  border-left: 4px solid var(--pixel-purple);
+}
+
+.bypostauthor > .comment-body {
+  background: rgba(155, 93, 229, 0.1);
+}
+
+/* Alignment Classes */
+.alignright {
+  float: right;
+  margin-left: var(--space-4);
+  margin-bottom: var(--space-3);
+}
+
+.alignleft {
+  float: left;
+  margin-right: var(--space-4);
+  margin-bottom: var(--space-3);
+}
+
+.aligncenter {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: var(--space-3);
+}
+
+/* Clearfix for floated images */
+.entry-content::after {
+  content: "";
+  display: table;
+  clear: both;
+}
